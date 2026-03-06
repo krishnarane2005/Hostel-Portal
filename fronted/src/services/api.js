@@ -58,6 +58,9 @@ export const getHostelById = async (id) => {
 
 export const createHostel = async (formData) => {
   const token = localStorage.getItem('token');
+  console.log('Token:', token);
+  console.log('API URL:', API_URL);
+  
   const response = await fetch(`${API_URL}/hostels`, {
     method: 'POST',
     headers: {
@@ -65,7 +68,15 @@ export const createHostel = async (formData) => {
     },
     body: formData
   });
-  return response.json();
+  
+  const data = await response.json();
+  
+  if (!response.ok) {
+    console.error('HTTP Error:', response.status, data);
+    throw new Error(data.message || 'Failed to create hostel');
+  }
+  
+  return data;
 };
 
 // Application APIs

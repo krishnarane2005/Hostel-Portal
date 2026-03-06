@@ -44,6 +44,7 @@ const AddHostel = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
+    setMessage('');
     
     const formDataToSend = new FormData();
     formDataToSend.append('name', formData.name);
@@ -60,14 +61,20 @@ const AddHostel = () => {
       formDataToSend.append('images', image);
     });
 
-    const result = await createHostel(formDataToSend);
-    setLoading(false);
-    
-    if (result._id) {
-      setMessage('Hostel added successfully!');
-      setTimeout(() => navigate('/admin/applications'), 2000);
-    } else {
-      setMessage(result.message || 'Failed to add hostel');
+    try {
+      const result = await createHostel(formDataToSend);
+      setLoading(false);
+      
+      console.log('Hostel created successfully:', result);
+      
+      if (result._id) {
+        setMessage('Hostel added successfully!');
+        setTimeout(() => navigate('/admin/applications'), 2000);
+      }
+    } catch (error) {
+      setLoading(false);
+      console.error('Error creating hostel:', error);
+      setMessage('Error: ' + error.message);
     }
   };
 

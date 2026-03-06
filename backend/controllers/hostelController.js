@@ -16,18 +16,36 @@ const uploadToCloudinary = (buffer) => {
 
 export const createHostel = async (req, res) => {
   try {
+    console.log('Creating hostel...', req.body);
+    console.log('Files:', req.files);
+    console.log('User:', req.user);
+    
     const { name, address, description, price, capacity, amenities } = req.body;
+    
+    // Validate required fields
+    if (!name || !address || !description || !price || !capacity) {
+      return res.status(400).json({ 
+        message: 'Missing required fields: name, address, description, price, capacity' 
+      });
+    }
     
     let images = [];
     
     // Upload images to Cloudinary if provided
     if (req.files && req.files.length > 0) {
       for (const file of req.files) {
-        const result = await uploadToCloudinary(file.buffer);
-        images.push({
-          url: result.secure_url,
-          publicId: result.public_id
-        });
+        try {
+          const result = await uploadToCloudinary(file.buffer);
+          images.push({
+            url: result.secure_url,
+            publicId: result.public_id
+          });
+        } catch (uploadError) {
+          console.error('Cloudinary upload error:', uploadError);
+          return res.status(500).json({ 
+            message: 'Image upload failed: ' + uploadError.message 
+          });
+        }
       }
     }
     
@@ -35,8 +53,8 @@ export const createHostel = async (req, res) => {
       name,
       address,
       description,
-      price,
-      capacity,
+      price: Number(price),
+      capacity: Number(capacity),
       amenities: amenities ? JSON.parse(amenities) : [],
       images,
       adminId: req.user.id
@@ -44,7 +62,11 @@ export const createHostel = async (req, res) => {
 
     res.status(201).json(hostel);
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    console.error('Create hostel error:', error);
+    res.status(500).json({ 
+      message: error.message,
+      stack: process.env.NODE_ENV === 'development' ? error.stack : undefined
+    });
   }
 };
 
