@@ -406,6 +406,9 @@ Resources:
         Type: LINUX_CONTAINER
         ComputeType: BUILD_GENERAL1_SMALL
         Image: aws/codebuild/standard:6.0
+        EnvironmentVariables:
+          - Name: VITE_API_URL
+            Value: !Sub "http://${ALB.DNSName}/api"
       Source:
         Type: CODEPIPELINE
         BuildSpec: buildspec.yml
