@@ -1,0 +1,18 @@
+version: 0.2
+
+phases:
+  install:
+    runtime-versions:
+      nodejs: 18
+    commands:
+      - echo "Installing backend dependencies..."
+      - cd backend && npm install
+      - cd ../fronted && npm install
+  build:
+    commands:
+      - echo "Building frontend..."
+      - cd fronted && npm run build
+artifacts:
+  files:
+    - '**/*'
+  discard-paths: no
