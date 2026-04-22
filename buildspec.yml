@@ -12,7 +12,17 @@ phases:
     commands:
       - echo "Building frontend..."
       - cd fronted && npm run build
+      - cd ..
+
 artifacts:
-  files:
-    - '**/*'
-  discard-paths: no
+  secondary-artifacts:
+    FrontendArtifact:
+      base-directory: fronted/dist
+      files:
+        - '**/*'
+    BackendArtifact:
+      base-directory: .
+      files:
+        - 'backend/**/*'
+        - 'scripts/**/*'
+        - 'appspec.yml'
