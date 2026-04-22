@@ -412,3 +412,11 @@ Resources:
       Source:
         Type: CODEPIPELINE
         BuildSpec: buildspec.yml
+
+Outputs:
+  WebsiteURL:
+    Description: "URL for the Frontend Application"
+    Value: !Sub "https://${CloudFront.DomainName}"
+  BackendAPI:
+    Description: "Base URL for the Backend Load Balancer"
+    Value: !Sub "http://${ALB.DNSName}"
