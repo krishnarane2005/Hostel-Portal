@@ -6,13 +6,13 @@ phases:
       nodejs: 18
     commands:
       - echo "Installing backend dependencies..."
-      - cd backend && npm install
-      - cd ../fronted && npm install
+      - cd $CODEBUILD_SRC_DIR/backend && npm install
+      - echo "Installing frontend dependencies..."
+      - cd $CODEBUILD_SRC_DIR/fronted && npm install
   build:
     commands:
       - echo "Building frontend..."
-      - cd fronted && npm run build
-      - cd ..
+      - cd $CODEBUILD_SRC_DIR/fronted && npm run build
 
 artifacts:
   secondary-artifacts:
