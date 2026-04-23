@@ -69,7 +69,7 @@ const AddHostel = () => {
       
       if (result._id) {
         setMessage('Hostel added successfully!');
-        setTimeout(() => navigate('/admin/applications'), 2000);
+        setTimeout(() => navigate('/admin/my-hostels'), 2000);
       }
     } catch (error) {
       setLoading(false);
