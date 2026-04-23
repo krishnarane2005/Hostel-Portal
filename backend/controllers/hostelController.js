@@ -1,5 +1,6 @@
 import Hostel from '../models/Hostel.js';
 import cloudinary from '../config/cloudinary.js';
+import mongoose from 'mongoose';
 
 const uploadToCloudinary = (buffer) => {
   return new Promise((resolve, reject) => {
@@ -93,7 +94,7 @@ export const getHostelById = async (req, res) => {
 
 export const getAdminHostels = async (req, res) => {
   try {
-    const hostels = await Hostel.find({ adminId: req.user.id });
+    const hostels = await Hostel.find({ adminId: new mongoose.Types.ObjectId(req.user.id) });
     res.json(hostels);
   } catch (error) {
     res.status(500).json({ message: error.message });
